@@ -145,3 +145,8 @@ All protected endpoints require `Authorization: Bearer <token>`.
 - Transfer operations update both accounts and insert related transaction records inside one database transaction.
 - `SELECT ... FOR UPDATE` locks account rows while a financial operation is processed, helping prevent concurrent balance updates.
 - The demo uses INR and does not integrate with a payment gateway, UPI, cards, core banking, or actual bank networks.
+
+## 11. Loan Application Feature (US-01)
+- **Endpoint:** `POST /api/loans/apply` (Requires Bearer JWT)
+- **Database Table:** `loan_applications` in `database/loans_schema.sql`
+- **Frontend Page:** `client/src/pages/LoanApplication.jsx`
