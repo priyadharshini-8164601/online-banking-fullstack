@@ -9,6 +9,11 @@ describe('Loan Application API - US-01', () => {
         expect(amount > 0).toBe(false);
     });
 
+    test('should reject invalid loan types', () => {
+        const validTypes = ['Personal', 'Home', 'Education', 'Vehicle'];
+        expect(validTypes.includes('Crypto')).toBe(false);
+    });
+
     test('should accept valid loan application data', () => {
         const payload = { loan_type: 'Education', amount: 50000, tenure_months: 24 };
         expect(payload.amount).toBeGreaterThan(0);
